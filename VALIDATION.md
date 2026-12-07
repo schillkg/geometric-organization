@@ -4,6 +4,56 @@ Validation checks correspondence with the original measurement engines and the
 integrity of the combined workflow. It does not establish anatomical ground
 truth or reproducibility across a cohort. Subject images are not distributed.
 
+## Version 0.1.2
+
+Automatic brain extraction in shared DWI preparation uses BEAST 0.1.2 on the
+analysis-grid mean b0. The model and CPU-only PyTorch environment are bundled
+and recorded in the runtime manifest. `--brain-mask` continues to accept an
+aligned input-grid mask. Prepared FOD inputs retain their supplied masks.
+
+The frozen estimator sources and their Python environments retain their
+original hashes. The mask change affects the observations used for response
+estimation, FOD fitting and the Sheets WM intersection.
+
+BEAST masks were checked on one HCP Young Adult scan and two HCP-Aging scans,
+including a scan with more than 25% of aligned FreeSurfer WM excluded by the
+old brain mask. All 90 panels were reviewed across sagittal, coronal and axial
+planes on mean b0 and the saved diffusion-aligned T1 brain.
+
+The table gives the fraction of the aligned T1 brain outside each mask,
+with dwi2mask followed by BEAST. The same T1 alignment is used for both masks.
+The midline region is a 10-mm slab centered on the T1 brain LR bounds. The
+inferior region contains the lowest 20% of T1 brain voxels by slice position.
+
+| Example | Midline outside mask | Inferior outside mask |
+|---|---|---|
+| Young Adult | 1.76% → 0.08% | 7.27% → 0.49% |
+| Aging | 10.89% → 0.06% | 16.83% → 0.24% |
+| Aging, high prior WM loss | 26.86% → 0.05% | 36.24% → 0.68% |
+
+The installed candidate passed all 74 unit checks, including the default
+BEAST route, supplied-mask bypass, output-grid/binary-mask validation and
+propagation of extraction failures. Original engine source hashes and package
+versions passed the installed runtime checks. Nonfinite FA used for registration
+and display is filled with zero, matching the existing HCP cohort preparation
+policy. A regression check confirms that this leaves FOD coefficients intact.
+
+
+The installed image also completed a full 288-volume HCP DWI preparation at
+1.25 mm, including shared MSMT-CSD, rigid FreeSurfer WM alignment and JHU
+rigid/affine/SyN registration. All 246,640 aligned WM voxels are inside the
+BEAST mask. FA is finite throughout the grid, and 45 registration panels
+passed visual inspection.
+
+The existing acceptance workflow completed 28 installed commands. All 78 output
+arrays in the three frozen-engine baseline comparisons are exactly equal,
+including affine geometry, dtype and missingness. Four strict subset/retention
+checks differ only in extraction-local native row IDs. The six reported-ID
+comparisons have complete bijections for all 17,280 reported fixels each, with
+exact directions and AFD and independently checked retained-native linkage.
+Original strict failure records are retained separately from these proofs.
+Portable QA and restart/refusal checks completed, and fixture hashes are intact.
+
 ## Version 0.1.1
 
 The measurement engines, numerical defaults and dependency runtime are unchanged

@@ -67,8 +67,11 @@ def main():
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(path,target)
         sources[str(relative)] = {'sha256':sha(target),'bytes':target.stat().st_size}
+    upstream_images = runtime.get('pins')
+    if upstream_images is None:
+        upstream_images = {key: runtime[key] for key in ('base_sha256', 'wheel_sha256')}
     (stage/'application_manifest.json').write_text(json.dumps({'files':sources,
-        'runtime_sha256':runtime['output_sha256'],'upstream_images':runtime['pins']},indent=2)+'\n')
+        'runtime_sha256':runtime['output_sha256'],'upstream_images':upstream_images},indent=2)+'\n')
     archive = args.work/'application.tar.gz'
     with tarfile.open(archive,'w:gz',compresslevel=1) as tar:
         for path in sorted(stage.iterdir()):
@@ -90,6 +93,11 @@ From: {args.runtime}
     exec /usr/local/bin/geometric-organization "$@"
 
 %test
+    set -eu
+    test_tmp=$(mktemp -d /dev/shm/geometric-runtime-test.XXXXXX)
+    trap 'rm -rf "$test_tmp"' EXIT
+    export TMPDIR="$test_tmp" MPLCONFIGDIR="$test_tmp/mpl" NUMBA_CACHE_DIR="$test_tmp/numba"
+    /opt/beast/venv/bin/python /opt/beast/check_runtime.py
     /usr/local/bin/geometric-organization --help
     /usr/local/bin/geo-python /opt/geometric-organization/container/check_runtime.py
 

@@ -22,7 +22,7 @@ import publish
 import shared
 
 ROOT = Path(__file__).resolve().parent
-VERSION = '0.1.1'
+VERSION = '0.1.2'
 MODULES = ('sheets', 'laminarity', 'dispersion')
 PYTHONS = {name: os.environ.get('GEO_'+name.upper()+'_PYTHON', '/usr/local/bin/'+name+'-python')
            for name in MODULES}
@@ -46,7 +46,7 @@ def parser():
     source.add_argument('--dwi', type=Path, help='Preprocessed DWI NIfTI')
     source.add_argument('--fod', type=Path, help='Prepared isotropic Tournier07 lmax6/8 FOD; grid is preserved')
     p.add_argument('--bval', type=Path); p.add_argument('--bvec', type=Path)
-    p.add_argument('--brain-mask', type=Path, help='Aligned input-grid observation mask; generated in DWI mode if omitted')
+    p.add_argument('--brain-mask', type=Path, help='Aligned input-grid observation mask; BEAST on mean b0 when omitted in DWI mode')
     wm = p.add_mutually_exclusive_group()
     wm.add_argument('--wm-mask', type=Path, help='Input-grid WM mask for Sheets centers only')
     wm.add_argument('--freesurfer', type=Path, help='Existing reconstruction with mri/T1.mgz and mri/aseg.mgz')
@@ -116,7 +116,8 @@ def inputs_and_recipe(args):
     engines = {}
     for name, path in [('sheets', Path('/opt/sheets-q/runtime_manifest.json')),
                        ('laminarity', shared.LAMINARITY.parent/'runtime_manifest.json'),
-                       ('dispersion', shared.DISPERSION.parent/'runtime_manifest.json')]:
+                       ('dispersion', shared.DISPERSION.parent/'runtime_manifest.json'),
+                       ('beast', shared.BEAST_MANIFEST)]:
         if path.exists(): engines[name] = dict(path=str(path), sha256=publish.sha256(path))
     return dict(version=VERSION, inputs=records, settings=settings,
                 sources={p.name: publish.sha256(p) for p in sorted(ROOT.glob('*.py'))}, engines=engines)

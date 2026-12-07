@@ -12,9 +12,9 @@ All three use the same FOD, analysis grid and atlas registration.
 
 ## Download
 
-Download the **Linux x86_64** Apptainer/Singularity image from [Releases](https://github.com/schillkg/geometric-organization/releases/latest). It is approximately **1.45 GB** and contains all three engines and their dependencies. You do not need a separate engine image or host Python installation.
+Download the **Linux x86_64** Apptainer/Singularity image from [Releases](https://github.com/schillkg/geometric-organization/releases/latest). It is approximately **2.0 GB** and contains all three engines and their dependencies. You do not need a separate engine image or host Python installation.
 
-[Download geometric-organization-0.1.1.sif](https://github.com/schillkg/geometric-organization/releases/download/v0.1.1/geometric-organization-0.1.1.sif)
+[Download geometric-organization-0.1.2.sif](https://github.com/schillkg/geometric-organization/releases/download/v0.1.2/geometric-organization-0.1.2.sif)
 
 Download `SHA256SUMS` from the same release and verify the file:
 
@@ -30,13 +30,15 @@ The bundled JHU atlas and FMRIB58 reference have FSL noncommercial terms. Other 
 
 Use **preprocessed diffusion data**, matching b-values and rotated b-vectors, and a white-matter mask aligned to the DWI. The WM mask is used for Sheets measurements only.
 
+[BEAST](https://github.com/schillkg/BEAST-brain-extraction) creates the whole-brain mask from the mean b0 by default. To use your own brain mask, add `--brain-mask /input/brain_mask.nii.gz`, aligned to the input DWI.
+
 Place the files in `input/`, create `results/`, and run:
 
 ```bash
 mkdir -p results
 apptainer run --cleanenv --containall \
   --bind "$PWD/input:/input:ro,$PWD/results:/output" \
-  geometric-organization-0.1.1.sif \
+  geometric-organization-0.1.2.sif \
   --dwi /input/dwi.nii.gz \
   --bval /input/bvals --bvec /input/bvecs \
   --wm-mask /input/wm_mask.nii.gz \
@@ -67,7 +69,7 @@ To use an existing FOD, provide its aligned brain mask, WM mask and FA image:
 mkdir -p results
 apptainer run --cleanenv --containall \
   --bind "$PWD/input:/input:ro,$PWD/results:/output" \
-  geometric-organization-0.1.1.sif \
+  geometric-organization-0.1.2.sif \
   --fod /input/WM_FOD.mif \
   --brain-mask /input/brain_mask.nii.gz \
   --wm-mask /input/wm_mask.nii.gz \
@@ -95,7 +97,7 @@ These settings apply to the whole run. DWI is resampled to **1.25 mm isotropic**
 | `--csd-mode` | `auto` | Choose CSD from the acquired shells; explicit choices are `sscsd` or `msmt`. |
 | `--threads` | `4` | Requested worker count. |
 | `--subject` | Output folder name | Subject label in reports. |
-| `--brain-mask` | Generated for DWI | Aligned brain mask; required with a prepared FOD. |
+| `--brain-mask` | BEAST on mean b0 for DWI | Aligned brain mask; required with a prepared FOD. |
 | `--jhu-labels` | Register the atlas | Use JHU labels 1–50 already aligned to the final analysis grid. |
 | `--no-jhu` | Off | Skip atlas registration and regional summaries. |
 | `--regional-wm-mask` | None | Restrict Laminarity/Dispersion regional summaries to this final-grid mask. |
@@ -262,7 +264,7 @@ Reports can be regenerated from the saved subject folder. For a result in `resul
 mkdir -p regenerated-qa
 apptainer run --cleanenv --containall \
   --bind "$PWD/results/sub-01:/subject:ro,$PWD/regenerated-qa:/qa" \
-  geometric-organization-0.1.1.sif \
+  geometric-organization-0.1.2.sif \
   qa /subject --out /qa/reports
 ```
 
@@ -270,7 +272,11 @@ Use a new report destination. This command reads the saved measurements and rebu
 
 ## Validation
 
-Version 0.1.1 was checked against the original engines at default and custom settings, including a DWI reconstruction to 1 mm. The earlier full-subject comparison remains the reference for the default pipeline. Comparison results, report checks and image hashes are recorded in [VALIDATION.md](VALIDATION.md) and the [release assets](https://github.com/schillkg/geometric-organization/releases/tag/v0.1.1).
+Version 0.1.2 passed 74 installed unit checks, mask review on three HCP scans,
+and full HCP DWI preparation with WM alignment and JHU registration. The
+fixed-input comparisons against the original engines matched all 78 output
+arrays exactly. Details and version-specific results are in [VALIDATION.md](VALIDATION.md)
+and the [release assets](https://github.com/schillkg/geometric-organization/releases/tag/v0.1.2).
 
 ## References
 

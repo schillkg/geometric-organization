@@ -1,5 +1,6 @@
 """One preparation and one registration for the three unchanged estimators."""
 import csv
+import hashlib
 import importlib.util
 import json
 import os
@@ -12,6 +13,7 @@ import numpy as np
 
 LAMINARITY = Path(os.environ.get('GEO_LAMINARITY_SOURCE', '/opt/laminarity/transverse'))
 DISPERSION = Path(os.environ.get('GEO_DISPERSION_SOURCE', '/opt/dispersion/pipeline'))
+BEAST_MANIFEST = Path('/opt/beast/runtime_manifest.json')
 FS_LABELS = [2, 7, 16, 41, 46, 251, 252, 253, 254, 255]
 
 
@@ -45,8 +47,26 @@ def on_grid(path, reference, binary=False):
     return values
 
 
+
+def beast_brain_mask(b0, destination, threads, command):
+    """Extract the whole-brain observation mask on the analysis-grid mean b0."""
+    manifest = json.loads(BEAST_MANIFEST.read_text())
+    if manifest['version'] != '0.1.2':
+        raise ValueError('The installed BEAST runtime does not match version 0.1.2')
+    command(['beast', b0, '--mask', destination, '--device', 'cpu',
+             '--threads', threads])
+    reference = nib.load(b0)
+    values = on_grid(destination, reference, binary=True)
+    save(destination, values.astype(np.uint8), reference)
+    return dict(method='BEAST', version=manifest['version'], device='cpu',
+                input='Analysis-grid mean b0',
+                wheel_sha256=manifest['wheel_sha256'],
+                model_files=manifest['model_files'],
+                runtime_manifest_sha256=hashlib.sha256(BEAST_MANIFEST.read_bytes()).hexdigest())
+
+
 def prepare(args, out, work, command):
-    """Use the frozen Laminarity/Dispersion preparation exactly once."""
+    """Use the frozen preparation once, with BEAST for automatic DWI masking."""
     out, work = Path(out), Path(work)
     out.mkdir(parents=True)
     work.mkdir(parents=True)
@@ -78,7 +98,29 @@ def prepare(args, out, work, command):
     request = Namespace(fod=args.fod, dwi=args.dwi, bval=args.bval, bvec=args.bvec,
                         mask=args.brain_mask, fa=args.fa, spacing=spacing,
                         threads=args.threads, csd_mode=getattr(args, 'csd_mode', 'auto'))
-    profile = engine.prepare(request, out, work, command)
+    automatic_mask = bool(args.dwi and args.brain_mask is None)
+    mask_record = dict(method='Supplied brain mask')
+
+    def preparation_command(argv, **kwargs):
+        nonlocal mask_record
+        # Keep the frozen reconstruction and replace only its mask-generation command.
+        if automatic_mask and str(argv[0]) == 'dwi2mask':
+            mask_record = beast_brain_mask(out/'anatomy/mean_b0.nii.gz',
+                                           Path(argv[2]), args.threads, command)
+            return ''
+        return command(argv, **kwargs)
+
+    profile = engine.prepare(request, out, work, preparation_command)
+    if automatic_mask and mask_record['method'] != 'BEAST':
+        raise RuntimeError('Shared DWI preparation did not invoke BEAST brain extraction')
+    profile['brain_extraction'] = mask_record
+    # Match the existing HCP preparation policy for registration/display FA.
+    fa_path = out/'anatomy/FA.nii.gz'
+    fa = nib.load(fa_path)
+    fa_values = np.asarray(fa.dataobj, dtype=np.float32)
+    if not np.isfinite(fa_values).all():
+        save(fa_path, np.nan_to_num(fa_values, nan=0., posinf=0., neginf=0.), fa)
+        profile['fa_missing_values'] = 'Nonfinite FA filled with zero for registration/display.'
     image = nib.load(out/'reconstruction/WM_FOD.nii.gz')
     mask = on_grid(out/'anatomy/brain_mask.nii.gz', image, binary=True) > 0
     if not np.isfinite(np.asarray(image.dataobj)[mask]).all():

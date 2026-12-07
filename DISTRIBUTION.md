@@ -6,19 +6,19 @@ license to the integration or measurement-engine code.
 
 ## Companion release asset
 
-Download the [runtime notices and source materials](https://github.com/schillkg/geometric-organization/releases/download/v0.1.1/geometric-organization-0.1.0-third-party-materials.tar.gz)
-alongside the container. The asset keeps `0.1.0` in its name because it records the
-unchanged runtime reused by 0.1.1. New application controls do not replace these
-third-party binaries.
+Download the [runtime notices and source materials](https://github.com/schillkg/geometric-organization/releases/download/v0.1.2/geometric-organization-0.1.2-third-party-materials.tar.gz)
+alongside the container.
 
-- Filename: `geometric-organization-0.1.0-third-party-materials.tar.gz`
-- Size: **11,581,376 bytes**
-- SHA256: `f0b9f451a95460fe2637cd3b4318d656c8357502cffb7a46ba0a56579750b471`
+- Filename: `geometric-organization-0.1.2-third-party-materials.tar.gz`
+- Size: **12,322,649 bytes**
+- SHA256: `0c82ce44004a76b7223cdeb0871e6a1ed6bdc915acf419897deecba4a9e73ff8`
 
-The archive contains `THIRD_PARTY_NOTICES.md`, `SYSTEM_SOURCE_ACCESS.md`, component
-license texts, source archives, provenance/hash records and `SHA256SUMS`. Preserve
-these materials with redistributed copies. See the [release page](https://github.com/schillkg/geometric-organization/releases/tag/v0.1.1)
-for the separate container checksum and version-specific checks.
+The archive includes the original 0.1.0 companion byte-for-byte, plus the exact
+installed BEAST package notices, Python source, locked dependency versions and
+model hashes. `BEAST_RUNTIME.md` identifies the BEAST release wheel and model
+source. Extract the original companion for the MRtrix/ANTs source archives,
+atlas attribution and inherited runtime notices. Keep both sets of materials
+with redistributed images. The release page supplies the container checksum.
 
 ## FSL atlas restriction
 
@@ -53,6 +53,8 @@ reference, exact hashes, upstream sources and attribution.
 | MRtrix 3.0.8 | MPL-2.0 license and exact clean source at commit `a4077b82190706373660d2a43e9329f2590d3422`. |
 | ANTs 2.6.5 | Apache-2.0 license and source at installed-version commit `fdce4d2f84b60ac75d7e45aafe18488b1f9f5303`. |
 | ITK | Notices for the exact dependency commit pinned by that ANTs source, including third-party notices. The inherited compiled build cache is unavailable, so its compiled revision is not independently verified. |
+| BEAST 0.1.2 | Installed package source and metadata, model-file hashes and the pinned release-wheel URL. |
+| BEAST CPU dependencies | Installed license texts and package metadata for PyTorch 2.8.0+cpu, nnU-Net 2.8.1 and the locked inference environment. |
 | Python, DIPY and scientific packages | Original installed license texts, bundled-library notices and font licenses. |
 | Copied system libraries | Package copyright records for all 26 copied files, with exact binary/source package names and versions. |
 | Conda runtime libraries | Notices/metadata for all 11 involved package names; FreeType's parent-package license texts recovered separately. |

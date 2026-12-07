@@ -1,5 +1,8 @@
 Figure settings
 
+These website examples use saved version 0.1.0 results. Version 0.1.2 uses
+BEAST for automatic whole-brain extraction in new DWI runs.
+
 The example maps and tensors were calculated together from one WU–Minn Human
 Connectome Project diffusion MRI dataset on a 1.25 mm isotropic grid.
 

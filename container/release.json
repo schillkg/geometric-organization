@@ -1,22 +1,19 @@
 {
-  "version": "0.1.1",
+  "version": "0.1.2",
   "status": "validated",
+  "release_date": "2026-12-07",
   "image": {
-    "filename": "geometric-organization-0.1.1.sif",
-    "sha256": "54c3ac804b6c17e9bef3a98b50721f973b4fcb0aa9c79a4b5ad74469d8c620f0",
-    "bytes": 1453154304,
+    "filename": "geometric-organization-0.1.2.sif",
+    "sha256": "46d03cef7f9018e33dafc5d277774a1cfe5af8b6046a846ca94e90ee3d7c6f0a",
+    "bytes": 2018762752,
     "architecture": "linux/amd64"
   },
-  "runtime_sha256": "b254a7bd7b5f00a466eefb214a3de69eaa502841245e778592764d4f86de6df1",
-  "source_manifest_sha256": "cdd2b6a320303a41f837fed4980e47dc086f42fc6b1fbde27e43058423629b91",
+  "runtime_sha256": "245a77a4f7676d7cbfde4fbdf5aedec0a54542170a005ff086ec0f756804ba5f",
+  "source_manifest_sha256": "4a9d30a3b6b78d3a77e98e80084421e80108d144682445b098cb97c3083488b7",
   "application_files": {
-    "README.md": {
-      "sha256": "e74833bdf6a68b295a006c9c5a974a70f4be11477b36bcb39597fed287eca7ee",
-      "bytes": 16467
-    },
     "main.py": {
-      "sha256": "f3bc78a5f980be6871f3742b891335d276dedcba7304ccb1eb4e8906fba8020a",
-      "bytes": 28487
+      "sha256": "c830cb2d35513a3b804e65f02bb0cd96f070c556c42c762135cdbb5dea3a8e04",
+      "bytes": 28553
     },
     "native_modules.py": {
       "sha256": "e833e205050825fdece128c3ab834d49261950b30939693abe888ae1015ae187",
@@ -31,102 +28,163 @@
       "bytes": 26205
     },
     "shared.py": {
-      "sha256": "2aaaa835710087de0106cae2023d31beed4308a6f63cb2a7315e9ca4aec7205a",
-      "bytes": 10847
+      "sha256": "f65d58bcd9985b46484a97871a557f82da3486eec7b63308e67e79595ce828be",
+      "bytes": 13004
     },
     "sheets_module.py": {
       "sha256": "09e3e042984923aad731a2e438ec4b861a884cdbfc6916eb43a65b2189f1cac8",
       "bytes": 23972
     }
   },
-  "reference_version": "0.1.0",
-  "reference_image_sha256": "d9a8118a5179ff9b49071b48434bfd3d6bf31b5f1d5a3fa35419b6b2ddc30094",
-  "runtime_sources": {
-    "dispersion_1_0_0_image": "6339823e3b006ca6463ca84ae836210a90552c6d9d60f6dffcbe079b34de7320",
-    "sheets_q1_0_image": "ff9d1f50119a1080d21044fb9131059e6df141c6d54ef0c85590846c680095e7"
+  "brain_extraction": {
+    "method": "BEAST",
+    "version": "0.1.2",
+    "input": "Analysis-grid mean b0",
+    "device": "CPU",
+    "override": "--brain-mask",
+    "wheel_sha256": "f914a4b6744d7ce07b4fe3af591c07167dbd21394e746093b20f892aadc58631",
+    "model_files": {
+      "config.json": "c75d66a176af4d92b2c24e08d0677792e9e7a25998affc147a368effd1dd7032",
+      "model.json": "6c4a6f484d781deaf08807d14af920bf6d77f787ea23e61fff775e95511932d9",
+      "results/Dataset804_AnimalBrainMask256/nnUNetTrainer__AnimalPlans__3d_fullres/dataset.json": "2d7dbc60055fa1aaf992d8c6c607ef866c169968ff10e34aecd447e6750b3187",
+      "results/Dataset804_AnimalBrainMask256/nnUNetTrainer__AnimalPlans__3d_fullres/fold_0/checkpoint_best.pth": "20e70bc835132969a643de220818813758c1900a6ead7f48272de519c42d7e30",
+      "results/Dataset804_AnimalBrainMask256/nnUNetTrainer__AnimalPlans__3d_fullres/plans.json": "3902eb872c4191301ac079d2b66d789c788b33ed454d59919f0079d88c938713"
+    },
+    "torch": "2.8.0+cpu",
+    "nnunet": "2.8.1"
   },
+  "reference_version": "0.1.1",
+  "reference_image_sha256": "54c3ac804b6c17e9bef3a98b50721f973b4fcb0aa9c79a4b5ad74469d8c620f0",
   "validation": {
-    "unit_tests": 69,
-    "unit_environment": "installed 0.1.1 container",
-    "unit_status": "passed",
-    "default_reference_comparison": "exact scientific parity; independent native IDs reconciled by complete lobe and reported-ID crosswalks",
-    "custom_sheets": {
-      "status": "passed",
-      "maps_exact": 17,
-      "finite_q_values": 8064,
-      "settings": {
-        "radius_mm": 5.25,
-        "draws": 80,
-        "seed": 42,
-        "qref": 0.05,
-        "sample_batch_size": 7
+    "status": "passed",
+    "unit_tests": 74,
+    "installed_image_sha256": "46d03cef7f9018e33dafc5d277774a1cfe5af8b6046a846ca94e90ee3d7c6f0a",
+    "mask_validation": {
+      "cases": 3,
+      "reviewed_panels": 90,
+      "coverage": {
+        "young_adult": {
+          "old_brain_voxels": 676277,
+          "beast_brain_voxels": 762892,
+          "added_voxels": 86618,
+          "removed_voxels": 3,
+          "saved_effective_wm_voxels": 246267,
+          "saved_effective_wm_outside_beast": 0,
+          "midline": {
+            "t1_brain_voxels": 69274,
+            "t1_brain_outside_old": 1221,
+            "t1_brain_outside_beast": 54
+          },
+          "inferior": {
+            "t1_brain_voxels": 135420,
+            "t1_brain_outside_old": 9850,
+            "t1_brain_outside_beast": 664
+          }
+        },
+        "aging_typical": {
+          "old_brain_voxels": 666327,
+          "beast_brain_voxels": 784318,
+          "added_voxels": 118302,
+          "removed_voxels": 311,
+          "saved_effective_wm_voxels": 254391,
+          "saved_effective_wm_outside_beast": 9,
+          "midline": {
+            "t1_brain_voxels": 67315,
+            "t1_brain_outside_old": 7329,
+            "t1_brain_outside_beast": 41
+          },
+          "inferior": {
+            "t1_brain_voxels": 136759,
+            "t1_brain_outside_old": 23012,
+            "t1_brain_outside_beast": 325
+          }
+        },
+        "aging_high_loss": {
+          "old_brain_voxels": 522286,
+          "beast_brain_voxels": 685187,
+          "added_voxels": 162963,
+          "removed_voxels": 62,
+          "saved_effective_wm_voxels": 151644,
+          "saved_effective_wm_outside_beast": 0,
+          "midline": {
+            "t1_brain_voxels": 55552,
+            "t1_brain_outside_old": 14919,
+            "t1_brain_outside_beast": 30
+          },
+          "inferior": {
+            "t1_brain_voxels": 114669,
+            "t1_brain_outside_old": 41553,
+            "t1_brain_outside_beast": 783
+          }
+        }
       }
     },
-    "custom_laminarity": {
+    "full_hcp_preparation": {
       "status": "passed",
-      "fixed_scale_mm": 4,
-      "minimum_scale_mm": 3,
-      "explicit_scale_list_mm": [
-        8,
-        3,
-        4
-      ]
+      "dwi_volumes": 288,
+      "spacing_mm": 1.25,
+      "reconstruction_mode": "msmt",
+      "brain_voxels": 762892,
+      "aligned_wm_voxels": 246640,
+      "wm_outside_beast": 0,
+      "fa_finite_voxels": 3658350,
+      "beast_calls": 1,
+      "dwi2mask_calls": 0,
+      "jhu_regions": 50,
+      "registration_panels_reviewed": 45
     },
-    "custom_dispersion": {
-      "status": "passed",
-      "fit_angle": 25,
-      "min_separation": 40,
-      "peak_threshold": 0.2,
-      "max_lobes": 4,
-      "directions": 724,
-      "match_angle": 15,
-      "match_margin": 7,
-      "axis_gap": 0.2
+    "same_input_acceptance": {
+      "status": "passed_with_separate_native_identity_proof",
+      "original_strict_status": "failed",
+      "checks": 48,
+      "strict_checks_passed": 44,
+      "strict_checks_with_only_native_id_differences": [
+        "all-vs-only-laminarity",
+        "all-vs-only-dispersion",
+        "default-vs-retained-laminarity",
+        "default-vs-retained-dispersion"
+      ],
+      "commands": 28,
+      "frozen_engine_comparison": {
+        "sheets": {
+          "total_arrays": 17,
+          "measurement_arrays_exact": 17,
+          "all_arrays_exact": 17
+        },
+        "laminarity": {
+          "total_arrays": 35,
+          "measurement_arrays_exact": 34,
+          "all_arrays_exact": 35
+        },
+        "dispersion": {
+          "total_arrays": 26,
+          "measurement_arrays_exact": 25,
+          "all_arrays_exact": 26
+        }
+      },
+      "reported_identity_bijections": 6,
+      "reported_ids_per_comparison": [
+        17280,
+        17280,
+        17280,
+        17280,
+        17280,
+        17280
+      ],
+      "complete_reported_id_bijections": true,
+      "retained_native_linkage_proved": true,
+      "input_files_unchanged": true,
+      "measurement_tolerance": 0,
+      "note": "Original strict failure records are retained. Only extraction-local row numbers differ; all measurement values, affine geometry, dtypes and missingness compare exactly."
     },
-    "actual_dwi_1mm_reconstruction": {
-      "status": "passed",
-      "input_spacing_mm": 1.25,
-      "output_spacing_mm": 1,
-      "input_volumes": 70,
-      "all_three_modules": true,
-      "finite_values": {
-        "q": 5398,
-        "lamellarity": 7692,
-        "tubularity": 7692,
-        "odi": 14492
-      }
-    },
-    "portable_custom_reports": {
-      "status": "passed",
-      "reviewed_pages": 33,
-      "overview": 2,
-      "sheets": 8,
-      "laminarity": 14,
-      "dispersion": 9
-    },
-    "scope": "Software correspondence on synthetic controls; full default-recipe pilot retained from0.1.0. Not cohort or biological validation.",
-    "default_reference_counts": {
-      "scientific_maps": 78,
-      "array_exact": 76,
-      "native_id_maps_exact_after_crosswalk": 2,
-      "all_native_rows_in_bijection": 52605,
-      "reported_fixels_per_join": 17280,
-      "mapped_mismatches": 0,
-      "whole_wm_summary_csv_byte_exact": true
-    },
-    "custom_exact_maps": {
-      "sheets": 17,
-      "laminarity": 31,
-      "dispersion": 26,
-      "total": 74,
-      "regional_csvs_byte_exact": 5
-    }
+    "original_engine_sources_and_package_versions": "verified unchanged against pinned manifests",
+    "source_inputs": "read-only mounts; original HCP-Aging outputs preserved"
   },
-  "release_date": "2026-11-08",
-  "promotion": "Tested candidate bytes; no rebuild",
   "third_party_materials": {
-    "filename": "geometric-organization-0.1.0-third-party-materials.tar.gz",
-    "bytes": 11581376,
-    "sha256": "f0b9f451a95460fe2637cd3b4318d656c8357502cffb7a46ba0a56579750b471"
-  }
+    "filename": "geometric-organization-0.1.2-third-party-materials.tar.gz",
+    "sha256": "0c82ce44004a76b7223cdeb0871e6a1ed6bdc915acf419897deecba4a9e73ff8",
+    "bytes": 12322649
+  },
+  "promotion": "Exact tested candidate2 bytes; no rebuild",
+  "documentation": "Image contains a build-time documentation snapshot; current validation and instructions are published with this release."
 }

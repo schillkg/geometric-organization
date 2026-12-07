@@ -1,0 +1,5 @@
+#!/bin/sh
+# BEAST has its own dependencies and always runs on the CPU in this image.
+set -eu
+unset PYTHONPATH LD_LIBRARY_PATH
+exec /opt/beast/venv/bin/python -c 'from animal_brainmask.cli import main; main()' "$@"
